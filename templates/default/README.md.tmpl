@@ -1,0 +1,44 @@
+# {{rusto.name}}
+
+A Dioxus counter app created with Rusto. Edit `src/main.rs` and `assets/main.css`
+to make it yours. The counter increments and resets; no device modules are installed.
+
+## Check and run on your computer
+
+```sh
+cargo check
+cargo run
+```
+
+The starter pins Dioxus {{rusto.dioxus_version}}. The first build needs crates.io
+access and the host's desktop dependencies. On Windows, install the MSVC build
+tools and WebView2. On macOS, install Xcode's command-line tools. On Ubuntu,
+install WebKitGTK 4.1 development packages, libxdo-dev and the other prerequisites
+listed in https://dioxuslabs.com/learn/0.7/getting_started/.
+
+`cargo check` checks the genuine Dioxus UI and desktop renderer. It does not
+validate mobile builds. Commit the generated Cargo.lock after the first build
+to keep transitive dependencies reproducible.
+
+## Mobile status
+
+`Rusto.toml` contains app metadata and future native settings. Rusto's Android
+build pipeline, module system and iOS build pipeline are not implemented yet.
+Do not expect `rusto android` or `rusto add` to work in this checkpoint.
+
+The `mobile` Cargo feature is prepared for the Dioxus mobile renderer. When
+manually using Dioxus tooling, disable the default `desktop` feature and enable
+`mobile`. The next Rusto milestone will validate and automate this on a device.
+Package ID, icons, orientation and splash settings are not wired to a native
+build yet. Replace the placeholder PNGs before distributing your app.
+
+## Project files
+
+- `src/main.rs`: app launch and counter screen.
+- `assets/main.css`: local styles, embedded in the app.
+- `assets/icon.png` / `assets/splash.png`: original placeholder artwork.
+- `Rusto.toml`: app identity and module configuration.
+- `native/`: reserved for native integrations in later milestones.
+
+The `.gitignore` excludes common signing credentials and generated native files.
+Never put signing passwords in `Rusto.toml` or commit them to Git.

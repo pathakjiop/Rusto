@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="316" viewBox="0 0 960 316" role="img" aria-labelledby="arch-title arch-desc">
+  <title id="arch-title">Rusto workspace architecture and milestone boundary</title>
+  <desc id="arch-desc">Diagram showing rusto-cli, rusto-build, the generated Dioxus app, and the planned UniFFI native layer.</desc>
+
+  <!-- Outer frame -->
+  <rect x="0.5" y="0.5" width="959" height="315" rx="14" fill="#15181d" stroke="#3c414b" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="28" y="34" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" letter-spacing="1.2" fill="#f3a16a">ARCHITECTURE &amp; MILESTONE BOUNDARY</text>
+  <text x="932" y="34" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#7c8492">crates/rusto-cli · crates/rusto-build · templates/default</text>
+  <line x1="28" y1="48" x2="932" y2="48" stroke="#252a34" stroke-width="1"/>
+
+  <!-- Column 1: rusto-cli -->
+  <g transform="translate(28, 66)">
+    <rect x="0" y="0" width="198" height="194" rx="10" fill="#20242b" stroke="#3c414b" stroke-width="1"/>
+    <path d="M 10 0.5 L 188 0.5" stroke="#7cc994" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="16" y="25" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="1" fill="#7cc994">IMPLEMENTED</text>
+    <text x="16" y="49" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, monospace" font-size="16" font-weight="700" fill="#f3f0e9">rusto-cli</text>
+    <line x1="16" y1="62" x2="182" y2="62" stroke="#2d333e" stroke-width="1"/>
+
+    <g font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" fill="#c7cdd6">
+      <rect x="16" y="76" width="166" height="24" rx="5" fill="#181b21" stroke="#2e3440"/>
+      <text x="24" y="92">clap CLI &amp; flag router</text>
+
+      <rect x="16" y="106" width="166" height="24" rx="5" fill="#181b21" stroke="#2e3440"/>
+      <text x="24" y="122">doctor text / --json</text>
+
+      <rect x="16" y="136" width="166" height="24" rx="5" fill="#181b21" stroke="#2e3440"/>
+      <text x="24" y="152">create TTY prompts</text>
+
+      <text x="16" y="180" font-size="11" fill="#7c8492">Optional git init</text>
+    </g>
+  </g>
+
+  <!-- Arrow 1 -> 2 -->
+  <line x1="230" y1="163" x2="252" y2="163" stroke="#626976" stroke-width="1.5"/>
+  <polygon points="252,159 259,163 252,167" fill="#626976"/>
+
+  <!-- Column 2: rusto-build -->
+  <g transform="translate(262, 66)">
+    <rect x="0" y="0" width="212" height="194" rx="10" fill="#20242b" stroke="#3c414b" stroke-width="1"/>
+    <path d="M 10 0.5 L 202 0.5" stroke="#7cc994" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="16" y="25" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="1" fill="#7cc994">IMPLEMENTED</text>
+    <text x="16" y="49" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, monospace" font-size="16" font-weight="700" fill="#f3f0e9">rusto-build</text>
+    <line x1="16" y1="62" x2="196" y2="62" stroke="#2d333e" stroke-width="1"/>
+
+    <g font-family="'Segoe UI', system-ui, sans-serif">
+      <rect x="16" y="74" width="180" height="34" rx="5" fill="#181b21" stroke="#2e3440"/>
+      <text x="24" y="89" font-family="'Cascadia Code', ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#f3a16a">probe</text>
+      <text x="68" y="89" font-size="11.5" fill="#c7cdd6">bounded subprocess</text>
+      <text x="24" y="103" font-size="10.5" fill="#7c8492">No shell · 15s tool timeout</text>
+
+      <rect x="16" y="114" width="180" height="34" rx="5" fill="#181b21" stroke="#2e3440"/>
+      <text x="24" y="129" font-family="'Cascadia Code', ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#f3a16a">doctor</text>
+      <text x="74" y="129" font-size="11.5" fill="#c7cdd6">platform checks</text>
+      <text x="24" y="143" font-size="10.5" fill="#7c8492">OS-isolated fixture suite</text>
+
+      <rect x="16" y="154" width="180" height="28" rx="5" fill="#181b21" stroke="#2e3440"/>
+      <text x="24" y="172" font-family="'Cascadia Code', ui-monospace, monospace" font-size="11.5" font-weight="600" fill="#f3a16a">project</text>
+      <text x="78" y="172" font-size="11.5" fill="#c7cdd6">offline scaffolder</text>
+    </g>
+  </g>
+
+  <!-- Arrow 2 -> 3 -->
+  <line x1="478" y1="163" x2="500" y2="163" stroke="#626976" stroke-width="1.5"/>
+  <polygon points="500,159 507,163 500,167" fill="#626976"/>
+
+  <!-- Column 3: Generated App -->
+  <g transform="translate(506, 66)">
+    <rect x="0" y="0" width="204" height="194" rx="10" fill="#20242b" stroke="#3c414b" stroke-width="1"/>
+    <path d="M 10 0.5 L 194 0.5" stroke="#f3a16a" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="16" y="25" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="1" fill="#f3a16a">M2 HOST GATE OPEN</text>
+    <text x="16" y="49" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, monospace" font-size="15.5" font-weight="700" fill="#f3f0e9">Generated App</text>
+    <line x1="16" y1="62" x2="188" y2="62" stroke="#2d333e" stroke-width="1"/>
+
+    <g font-family="'Cascadia Code', ui-monospace, monospace" font-size="10.8" fill="#c7cdd6">
+      <rect x="16" y="76" width="172" height="24" rx="5" fill="#181b21" stroke="#2e3440"/>
+      <text x="24" y="92">Dioxus 0.7.10 (desktop)</text>
+
+      <rect x="16" y="106" width="172" height="24" rx="5" fill="#181b21" stroke="#2e3440"/>
+      <text x="24" y="122">Cargo.toml + Rusto.toml</text>
+
+      <rect x="16" y="136" width="172" height="24" rx="5" fill="#181b21" stroke="#2e3440"/>
+      <text x="24" y="152">src/main.rs + assets/</text>
+
+      <text x="16" y="180" font-family="'Segoe UI', system-ui, sans-serif" font-size="11" fill="#7c8492">mobile feature staged</text>
+    </g>
+  </g>
+
+  <!-- Arrow 3 -> 4 (dashed planned) -->
+  <line x1="714" y1="163" x2="732" y2="163" stroke="#4d5563" stroke-width="1.5" stroke-dasharray="3 3"/>
+  <polygon points="732,159 739,163 732,167" fill="#4d5563"/>
+
+  <!-- Column 4: Planned Native Layer -->
+  <g transform="translate(742, 66)">
+    <rect x="0" y="0" width="190" height="194" rx="10" fill="#181c22" stroke="#464d59" stroke-width="1" stroke-dasharray="5 4"/>
+    <text x="16" y="25" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, monospace" font-size="10" font-weight="600" letter-spacing="1" fill="#7c8492">PLANNED · M3–M4</text>
+    <text x="16" y="49" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, monospace" font-size="15.5" font-weight="700" fill="#b7bdc7">Native Bridge</text>
+    <line x1="16" y1="62" x2="174" y2="62" stroke="#282d37" stroke-width="1"/>
+
+    <g font-family="'Segoe UI', system-ui, sans-serif" font-size="11.2" fill="#8e96a4">
+      <rect x="16" y="76" width="158" height="24" rx="5" fill="#15181d" stroke="#2a303a"/>
+      <text x="24" y="92">rusto-core · module-api</text>
+
+      <rect x="16" y="106" width="158" height="24" rx="5" fill="#15181d" stroke="#2a303a"/>
+      <text x="24" y="122">UniFFI ↔ Kotlin / Swift</text>
+
+      <rect x="16" y="136" width="158" height="24" rx="5" fill="#15181d" stroke="#2a303a"/>
+      <text x="24" y="152">cargo-ndk · Gradle · Xcode</text>
+
+      <text x="16" y="180" font-size="11" fill="#6b7280">Not yet implemented</text>
+    </g>
+  </g>
+
+  <!-- Legend footer -->
+  <g transform="translate(28, 282)" font-family="'Segoe UI', system-ui, sans-serif" font-size="11.5" fill="#89919f">
+    <circle cx="5" cy="0" r="4" fill="#7cc994"/>
+    <text x="16" y="4">Tested &amp; implemented</text>
+
+    <circle cx="176" cy="0" r="4" fill="#f3a16a"/>
+    <text x="187" y="4">Scaffolder tested; host Dioxus check needs crates.io</text>
+
+    <rect x="518" y="-4" width="10" height="8" rx="2" fill="none" stroke="#626976" stroke-dasharray="2 2"/>
+    <text x="535" y="4">Planned later milestones</text>
+  </g>
+</svg>

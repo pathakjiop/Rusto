@@ -1,5 +1,7 @@
 //! Rusto command-line entry point.
 
+mod create;
+
 use anyhow::Context;
 use clap::{Parser, Subcommand, ValueEnum};
 use rusto_build::doctor::{diagnose, Platform, Status};
@@ -13,7 +15,7 @@ use std::time::Instant;
     name = "rusto",
     version,
     about = "Build mobile apps in Rust",
-    long_about = "Rusto — a Rust mobile development toolkit.\nMilestone 1: environment diagnostics. App creation and mobile builds follow in later milestones."
+    long_about = "Rusto — a Rust mobile development toolkit.\nCreate a Dioxus starter app and diagnose your toolchains. Native mobile builds follow in later milestones."
 )]
 struct Cli {
     /// Include successful check details and elapsed time
@@ -28,6 +30,8 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Commands {
+    /// Create a Dioxus counter app with Rusto configuration
+    Create(create::CreateArgs),
     /// Check Rust, mobile toolchains, SDKs and connected devices
     Doctor {
         /// Which toolchain to check (all includes iOS only on macOS)
@@ -48,6 +52,10 @@ enum Target {
 
 fn run(cli: Cli) -> anyhow::Result<ExitCode> {
     match cli.command {
+        Commands::Create(args) => {
+            create::run(args, cli.verbose, cli.quiet)?;
+            Ok(ExitCode::SUCCESS)
+        }
         Commands::Doctor { platform, json } => {
             let started = Instant::now();
             let platform = match platform {

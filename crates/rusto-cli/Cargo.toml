@@ -1,6 +1,6 @@
 [package]
 name = "rusto-cli"
-description = "Rust mobile development toolkit — milestone 1 CLI"
+description = "Rust mobile development toolkit"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -16,6 +16,10 @@ anyhow.workspace = true
 clap.workspace = true
 rusto-build = { path = "../rusto-build" }
 serde_json.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+toml.workspace = true
 
 [lints]
 workspace = true

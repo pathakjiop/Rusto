@@ -12,7 +12,12 @@
 | Offline device | Reconnect it or restart the emulator. |
 | Tool timeout | Each command has a 15-second limit. Run it manually to complete first-run setup or investigate. |
 | `--fix` rejected | Automatic repair belongs to milestone 9; use manual hints for now. |
-| `create`/`android`/`build` rejected | These milestones are not implemented. Only working commands are exposed. |
+| `android`/`build` rejected | Native build milestones are not implemented. |
+| Creation says destination exists | Pick another name/parent. Even empty directories are preserved. |
+| Creation rejects a package ID | Use dot-separated letters/digits with each segment starting with a letter, e.g. com.example.myapp. |
+| Git initialization warns | Your app files exist. Run git init inside the app in a normal terminal, or use --no-git when creating. |
+| `--modules camera` is rejected | Starter device modules begin in later milestones; use --modules none. |
+| Generated cargo check cannot find dioxus | Creation works offline, but compiling needs Dioxus and its dependencies. Restore crates.io access and rerun cargo check. |
 
 Cargo may warn about unavailable incremental-cache hard links on Windows.
 This is a filesystem limitation. If strict warning checks are affected, set

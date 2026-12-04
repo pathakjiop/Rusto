@@ -1,12 +1,18 @@
 # Getting started with the current checkpoint
 
-This is the CLI foundation, not the full mobile MVP. You can diagnose your
-machine now. App scaffolding and mobile execution will be added in order.
+You can diagnose your machine and create a Dioxus starter app. The generated
+app's host build still needs validation with downloaded dependencies; native
+mobile execution follows in later milestones.
 
 1. Install stable Rust with rustup (Rust 1.88 or newer).
 2. Open a terminal in this checkout.
 3. Run `cargo run -p rusto-cli -- doctor --platform android --verbose`.
 4. Follow the printed fix hints and rerun the command.
+
+To create a starter now, run `cargo run -p rusto-cli -- create my-app --yes --no-git`
+from this checkout, then open `my-app` and run `cargo check`. The creation command
+does not download dependencies; the host check does. Read
+[project creation](project-creation.md) for flags and the current validation gap.
 
 For Android, install Android Studio and use its SDK Manager to install an SDK
 platform, Build-Tools, Platform-Tools and NDK (Side by side). Doctor recognizes

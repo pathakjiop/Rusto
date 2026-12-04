@@ -1,0 +1,38 @@
+use dioxus::prelude::*;
+
+const APP_NAME: &str = {{rusto.display_name_rust}};
+const STYLES: &str = include_str!("../assets/main.css");
+
+fn main() {
+    dioxus::launch(App);
+}
+
+#[component]
+fn App() -> Element {
+    let mut count = use_signal(|| 0_u32);
+
+    rsx! {
+        style { "{STYLES}" }
+        main {
+            class: "app",
+            p { class: "eyebrow", "BUILT WITH RUSTO" }
+            h1 { "{APP_NAME}" }
+            p { class: "intro", "Your first screen. Written in Rust." }
+            section {
+                class: "counter",
+                h2 { "Make it count" }
+                p { class: "count", aria_live: "polite", "{count}" }
+                button {
+                    onclick: move |_| count.with_mut(|value| *value = value.saturating_add(1)),
+                    "Add one"
+                }
+                button {
+                    class: "secondary",
+                    onclick: move |_| count.set(0),
+                    "Reset"
+                }
+            }
+            p { class: "hint", "A small start. Make something useful." }
+        }
+    }
+}

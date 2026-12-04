@@ -1,0 +1,22 @@
+[app]
+name = {{rusto.name_toml}}
+display_name = {{rusto.display_name_toml}}
+package_id = {{rusto.package_id_toml}}
+version = "0.1.0"
+build_number = 1
+icon = "assets/icon.png"
+splash = "assets/splash.png"
+
+[android]
+min_sdk = 26
+# The Android build milestone will pin a verified target SDK and native toolchain.
+orientation = "portrait"
+
+[ios]
+min_version = "15.0"
+orientation = "portrait"
+
+[modules]
+# Native module installation begins with secure-storage in milestone 4.
+
+# Signing passwords belong in environment variables, never in this file.

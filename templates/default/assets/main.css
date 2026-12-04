@@ -1,0 +1,21 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  background: #15181d;
+  color: #f3f0e9;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.app { max-width: 560px; margin: 0 auto; padding: 64px 24px 32px; }
+.eyebrow { color: #f3a16a; font-size: 12px; font-weight: 700; letter-spacing: .18em; }
+h1 { font-size: clamp(32px, 7vw, 48px); line-height: 1.1; overflow-wrap: anywhere; }
+.intro, .hint { color: #b7bdc7; line-height: 1.6; }
+.counter { margin-top: 36px; padding: 28px; border: 1px solid #3c414b; border-radius: 24px; background: #20242b; }
+h2 { margin-top: 0; font-size: 18px; }
+.count { font-size: 72px; margin: 20px 0; font-variant-numeric: tabular-nums; }
+button { width: 100%; min-height: 48px; border: 0; border-radius: 12px; background: #f3a16a; color: #23170e; font: inherit; font-weight: 700; cursor: pointer; }
+button:hover { background: #ffba8a; }
+button:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+button.secondary { margin-top: 12px; background: transparent; color: #f3f0e9; border: 1px solid #626976; }
+.hint { margin-top: 28px; font-size: 14px; }
+@media (max-width: 360px) { .app { padding: 32px 16px; } .counter { padding: 20px; } }

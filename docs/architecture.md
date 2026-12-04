@@ -16,9 +16,22 @@ Checks distinguish between a tool being present and usable. Doctor verifies
 `javac`, NDK compiler files, installed platform/build-tool contents and ADB
 device state. Warnings do not cause a failure exit code; required failures do.
 
+`rusto-build::project` embeds the default template, validates portable project
+identity, renders user strings as data, then creates files using exclusive
+create semantics. Existing destinations are refused. It leaves partial output
+for inspection on write errors, rather than risking deletion of concurrent
+user changes. `rusto-cli::create` handles terminal prompts and optional Git
+initialization through the existing bounded process runner.
+
+The generated app uses a real Dioxus counter component and a desktop renderer
+by default. A separate mobile feature is prepared but unvalidated. A new app's
+empty `[workspace]` keeps Cargo from treating it as part of an enclosing repo.
+Host compilation is a separate integration test, not implied by successful
+file generation or Cargo metadata parsing.
+
 ## Planned, not implemented
 
-1. Milestone 2: templates and app creation.
+1. Milestone 2 remaining gate: compile the generated Dioxus app for the host.
 2. Milestone 3: Android build/install/launch.
 3. Milestone 4: real-device native bridge spike, `rusto-core`, `rusto-module-api`,
    `rusto-codegen` and secure storage.

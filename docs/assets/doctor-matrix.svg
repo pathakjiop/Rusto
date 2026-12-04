@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="304" viewBox="0 0 960 304" role="img" aria-labelledby="doc-title doc-desc">
+  <title id="doc-title">Rusto doctor diagnostic coverage and exit codes</title>
+  <desc id="doc-desc">Matrix of Host and Rust, Android toolchain, and Apple iOS checks performed by rusto doctor, plus exit codes 0, 1, and 2.</desc>
+
+  <!-- Outer frame -->
+  <rect x="0.5" y="0.5" width="959" height="303" rx="14" fill="#15181d" stroke="#3c414b" stroke-width="1"/>
+
+  <!-- Header -->
+  <text x="28" y="34" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, monospace" font-size="11.5" font-weight="600" letter-spacing="1.2" fill="#f3a16a">DIAGNOSTIC COVERAGE — rusto doctor</text>
+  <text x="932" y="34" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#7c8492">15s timeout per tool · read-only · zero telemetry</text>
+  <line x1="28" y1="48" x2="932" y2="48" stroke="#252a34" stroke-width="1"/>
+
+  <!-- Column 1: Host & Rust -->
+  <g transform="translate(28, 64)">
+    <rect x="0" y="0" width="288" height="174" rx="10" fill="#20242b" stroke="#3c414b" stroke-width="1"/>
+    <text x="18" y="26" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="#f3f0e9">HOST &amp; RUST BASELINE</text>
+    <line x1="18" y1="38" x2="270" y2="38" stroke="#2d333e" stroke-width="1"/>
+
+    <g font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, monospace" font-size="11.5" fill="#c7cdd6">
+      <circle cx="24" cy="58" r="2.5" fill="#f3a16a"/>
+      <text x="36" y="62">rustc &amp; cargo (&gt;= 1.88)</text>
+
+      <circle cx="24" cy="84" r="2.5" fill="#f3a16a"/>
+      <text x="36" y="88">dioxus-cli (~0.7 range)</text>
+
+      <circle cx="24" cy="110" r="2.5" fill="#f3a16a"/>
+      <text x="36" y="114">cargo-ndk installation</text>
+
+      <circle cx="24" cy="136" r="2.5" fill="#f3a16a"/>
+      <text x="36" y="140">rustup Android/iOS targets</text>
+    </g>
+    <text x="18" y="162" font-family="'Segoe UI', system-ui, sans-serif" font-size="11" fill="#7c8492">Tool ranges provisional until M3</text>
+  </g>
+
+  <!-- Column 2: Android -->
+  <g transform="translate(336, 64)">
+    <rect x="0" y="0" width="288" height="174" rx="10" fill="#20242b" stroke="#3c414b" stroke-width="1"/>
+    <text x="18" y="26" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="#f3f0e9">ANDROID TOOLCHAIN</text>
+    <line x1="18" y1="38" x2="270" y2="38" stroke="#2d333e" stroke-width="1"/>
+
+    <g font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, monospace" font-size="11.5" fill="#c7cdd6">
+      <circle cx="24" cy="56" r="2.5" fill="#7cc994"/>
+      <text x="36" y="60">ANDROID_HOME / SDK path</text>
+
+      <circle cx="24" cy="80" r="2.5" fill="#7cc994"/>
+      <text x="36" y="84">Platforms &amp; Build-Tools</text>
+
+      <circle cx="24" cy="104" r="2.5" fill="#7cc994"/>
+      <text x="36" y="108">NDK metadata &amp; host clang</text>
+
+      <circle cx="24" cy="128" r="2.5" fill="#7cc994"/>
+      <text x="36" y="132">JAVA_HOME JDK + javac</text>
+
+      <circle cx="24" cy="152" r="2.5" fill="#7cc994"/>
+      <text x="36" y="156">adb devices -l state</text>
+    </g>
+  </g>
+
+  <!-- Column 3: iOS (macOS) -->
+  <g transform="translate(644, 64)">
+    <rect x="0" y="0" width="288" height="174" rx="10" fill="#20242b" stroke="#3c414b" stroke-width="1"/>
+    <text x="18" y="26" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="1" fill="#f3f0e9">APPLE / iOS (MACOS)</text>
+    <line x1="18" y1="38" x2="270" y2="38" stroke="#2d333e" stroke-width="1"/>
+
+    <g font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, monospace" font-size="11.5" fill="#c7cdd6">
+      <circle cx="24" cy="58" r="2.5" fill="#8b93a2"/>
+      <text x="36" y="62">xcodebuild &amp; xcode-select</text>
+
+      <circle cx="24" cy="84" r="2.5" fill="#8b93a2"/>
+      <text x="36" y="88">iOS SDK availability</text>
+
+      <circle cx="24" cy="110" r="2.5" fill="#8b93a2"/>
+      <text x="36" y="114">xcrun simctl booted list</text>
+
+      <circle cx="24" cy="136" r="2.5" fill="#8b93a2"/>
+      <text x="36" y="140">aarch64-apple-ios (+sim)</text>
+    </g>
+    <text x="18" y="162" font-family="'Segoe UI', system-ui, sans-serif" font-size="10.5" fill="#7c8492">Skipped on Windows/Linux with --platform all</text>
+  </g>
+
+  <!-- Exit codes & flags footer bar -->
+  <g transform="translate(28, 252)">
+    <rect x="0" y="0" width="904" height="34" rx="8" fill="#1a1e25" stroke="#3c414b" stroke-width="1"/>
+    <text x="16" y="21" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="700" fill="#7c8492">EXIT</text>
+
+    <rect x="58" y="8" width="18" height="18" rx="4" fill="#20242b" stroke="#7cc994" stroke-width="1"/>
+    <text x="67" y="21" text-anchor="middle" font-family="'Cascadia Code', ui-monospace, monospace" font-size="11" font-weight="700" fill="#7cc994">0</text>
+    <text x="84" y="21" font-family="'Segoe UI', system-ui, sans-serif" font-size="11.5" fill="#c7cdd6">All required pass</text>
+
+    <rect x="196" y="8" width="18" height="18" rx="4" fill="#20242b" stroke="#f3a16a" stroke-width="1"/>
+    <text x="205" y="21" text-anchor="middle" font-family="'Cascadia Code', ui-monospace, monospace" font-size="11" font-weight="700" fill="#f3a16a">1</text>
+    <text x="222" y="21" font-family="'Segoe UI', system-ui, sans-serif" font-size="11.5" fill="#c7cdd6">Check or I/O fail</text>
+
+    <rect x="330" y="8" width="18" height="18" rx="4" fill="#20242b" stroke="#8b93a2" stroke-width="1"/>
+    <text x="339" y="21" text-anchor="middle" font-family="'Cascadia Code', ui-monospace, monospace" font-size="11" font-weight="700" fill="#b7bdc7">2</text>
+    <text x="356" y="21" font-family="'Segoe UI', system-ui, sans-serif" font-size="11.5" fill="#c7cdd6">Invalid CLI args</text>
+
+    <text x="888" y="21" text-anchor="end" font-family="'Cascadia Code', 'JetBrains Mono', ui-monospace, monospace" font-size="11" fill="#89919f">--platform android|ios|all · --json · --quiet · --verbose</text>
+  </g>
+</svg>

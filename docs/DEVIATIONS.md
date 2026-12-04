@@ -57,3 +57,38 @@ specification's real-device bridge spike remains required.
 
 Recheck versions and actual CLI help before introducing mobile build invocations.
 No unverified mobile build invocation is run by this checkpoint.
+
+## Milestone 2 implementation
+
+The user requested the next step after committing milestone 1 locally. Project
+creation is implemented and tested offline. Milestone 2 is **not accepted**:
+genuine Dioxus compilation is blocked by missing cached dependencies and failed
+crates.io DNS. No Android/native milestone was started past that gate.
+
+- The starter pins Dioxus 0.7.10 after checking its published source, documented
+  feature flags, counter pattern and signal methods. A desktop renderer is the
+  default for the specification's host check; mobile is a separate feature.
+- Starter device modules are explicitly deferred to milestones 4/5. Only
+  --modules none is accepted. No nonfunctional demo buttons or dependencies are
+  generated for unimplemented modules.
+- native/ contains a status README rather than unverified Gradle/Xcode projects.
+  Rusto.toml omits target_sdk until the native build toolchain is validated.
+  Package ID/orientation/icon/splash settings are not yet applied to native apps.
+- The template is embedded in rusto-build. Published-crate packaging is still
+  disabled; package layout must be adjusted before registry publication.
+- Names use Cargo's portable ASCII subset. Package IDs use the intersection of
+  Android and Apple's accepted formats, excluding underscores and hyphens.
+- Git init failure is a warning after successful creation; the app files remain
+  usable and the user can initialize Git manually.
+- Directory creation is exclusive, not an overwrite/merge. On I/O failure,
+  partial output is kept for inspection instead of recursively deleting files.
+
+Additional primary references checked for milestone 2:
+
+- Dioxus 0.7.10 APIs: https://docs.rs/dioxus/0.7.10/dioxus/
+- Published features: https://docs.rs/crate/dioxus/0.7.10/source/Cargo.toml
+- Signal mutation APIs: https://docs.rs/dioxus/latest/dioxus/prelude/dioxus_signals/struct.Signal.html
+- Host dependencies: https://dioxuslabs.com/learn/0.7/getting_started/
+- Cargo naming: https://doc.rust-lang.org/cargo/reference/manifest.html#the-name-field
+- Android IDs: https://developer.android.com/build/configure-app-module#set-application-id
+- Apple IDs: https://developer.apple.com/documentation/bundleresources/information-property-list/cfbundleidentifier
